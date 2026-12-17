@@ -1,7 +1,3 @@
-name: Snowman Android Build
-
-on:
-  workflow_dispatch:
 
 permissions:
   contents: read

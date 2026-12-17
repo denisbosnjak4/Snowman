@@ -1,3 +1,7 @@
+name: Snowman Android Build
+
+on:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -23,9 +27,9 @@ jobs:
 
       - name: Initialize Flutter project
         run: |
-          if [ ! -f pubspec.yaml ]; then
-            flutter create --platforms=android --project-name snowman --org com.snowman .
-          fi
+          cp lib/main.dart /tmp/snowman_main.dart
+          flutter create --platforms=android --project-name snowman --org com.snowman .
+          cp /tmp/snowman_main.dart lib/main.dart
 
       - name: Install dependencies
         run: flutter pub get
